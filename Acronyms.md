@@ -1,4 +1,4 @@
-glossary# Acronyms
+# Acronyms
 
 > **Note:**
 >
