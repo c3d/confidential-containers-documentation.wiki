@@ -79,7 +79,7 @@ see also UUID
 
 **HSM** [Hardware security module](https://csrc.nist.gov/glossary/term/Hardware_Security_Module_HSM)
 
-** HW-TEE ** Hardware-based [trusted execution environment](Glossary.md#trusted-execution-environment)
+**HW-TEE** Hardware-based [trusted execution environment](Glossary.md#trusted-execution-environment)
 
 ## I
 
