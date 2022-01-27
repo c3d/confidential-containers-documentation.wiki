@@ -1,0 +1,444 @@
+# Glossary
+
+> **Note:**
+>
+> Many terms not defined here are defined in the
+> [Kata Containers glossary](https://github.com/kata-containers/kata-containers/wiki/Glossary).
+>
+> See also the [Acronyms][Acronyms.md]
+
+---
+
+[0-9](#0-9) |
+[A](#a) | [B](#b) | [C](#c) | [D](#d) | [E](#e) | [F](#f) | [G](#g) |
+[H](#h) | [I](#i) | [J](#j) | [K](#k) | [L](#l) | [M](#m) | [N](#n) |
+[O](#o) | [P](#p) | [Q](#q) | [R](#r) | [S](#s) | [T](#t) | [U](#u) |
+[V](#v) | [W](#w) | [X](#x) | [Y](#y) | [Z](#z)
+
+---
+
+## 0-9
+
+## A
+
+### Attestation
+
+A process allowing to establish the identity or integrity of a computer
+resource. In the case of confidential containers, attestation offers guarantees
+to the owner about the [execution environment](#trusted-execution-environment)
+as well as about the workload running in it.
+
+### Attestation agent
+
+A user space authentication service.
+
+The [Attestation Agent]((https://github.com/confidential-containers/attestation-agent))
+provides secrets to guest user space after facilitating the measurement of the
+guest. Usually these secrets are container decryption keys used by
+[`ocicrypt-rs`](https://github.com/containers/ocicrypt-rs) to decrypt
+confidential workloads. The Attestation Agent has a modular interface that
+supports many different [Key Broker Clients](#key-broker-client) (KBCs). KBCs carry out secret
+provisioning in conjunction with a trusted [Key Broker Server](#key-broker-service) (KBS).
+
+
+### Authenticated Encryption
+
+A [form of encryption](https://en.wikipedia.org/wiki/Authenticated_encryption)
+that assures the confidentiality and authenticity of data.
+
+### Authenticated Encryption with Associated Data
+
+A form of [authenticated encryption](https://en.wikipedia.org/wiki/Authenticated_encryption#Authenticated_encryption_with_associated_data_(AEAD))
+that allows the recipient to check the integrity of both the encrypted and unencrypted information in a message.
+
+## B
+
+## C
+
+### Confidential Computing
+
+A form of computing that [protects in-use data](https://spectrum.ieee.org/what-is-confidential-computing),
+as opposed to data at rest (in persistent storage) or in transit (network communications).
+
+### Confidential Containers
+
+An application of [confidential computing](#confidential-computing) to run containers.
+[Confidential Containers](https://github.com/confidential-containers).
+
+### Confidential Computing Consortium
+
+The [Confidential Computing Consortium](https://confidentialcomputing.io) is a
+community focused on projects securing data in use and accelerating the adoption
+of confidential computing through open collaboration.
+
+### Configuration Firmware Volume
+
+In [Intel TDX Virtual Firmware][tdx-virtual-firwmare], a configuration volume
+measured at runtime, to include all the provisioned data.
+
+### Cloud Native Computing Foundation
+
+The [Cloud Native Computing Foundation](https://www.cncf.io) (CNCF) serves as
+the vendor-neutral home for many of the fastest-growing open source projects,
+including Kubernetes, Prometheus, and Envoy.
+
+### Cloud Native Security
+
+[Cloud Native Security](https://kubernetes.io/docs/concepts/security/overview/)
+is the security framework in which confidential containers is being developed.
+
+### Cloud Service Provider
+
+Cloud service providers are companies that establish public clouds, manage
+private clouds, or offer on-demand cloud computing components (also known as
+cloud computing services) like Infrastructure-as-a-Service (IaaS),
+Platform-as-a-Service (PaaS), and Software-as-a-Service(SaaS). Cloud services
+can reduce business process costs when compared to on-premise IT.
+
+Working with potentially untrusted infrastructure provided by cloud service
+providers is an important design objective for confidential containers.
+
+### Cryptographic Service Provider
+
+A Cryptographic Service Provider provides encryption and decryption services,
+possibly with the benefit of hardware acceleration.
+
+## D
+
+## E
+
+### Enclave
+
+A secure set of resources.
+
+### Enclave Attestation Architecture
+
+A set of mechanisms, initially defined in [Inclavare Containers](https://inclavare-containers.io/en/),
+to perform [attestation](#attestation) across enclaves.
+
+### Extensible Firmware Interface
+
+The [Extensible Firmware Interface](https://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface#Intel_EFI)
+(EFI) is the original Intel portable platform firmware for Itanium and x86,
+which evolved into [UEFI](https://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface))
+
+### Enclave Held Data
+
+A part of the [quote](#quote) being send during [attestation](#attestation)
+
+## F
+
+### Firmware Volume
+
+A storage volume accessible by the firmware. See [Configuration Firmware Volume](#configuration-firmware-volume)
+
+### Firmware
+
+[Firmware](https://en.wikipedia.org/wiki/Firmware) is low-level control software
+for a particular device or platform. In the case of confidential containers, two
+pieces of firmware are particulary relevant: the host platform firmware, which
+provides services necessary to establish a
+[trusted execution environment](#trusted-execution-environment), and the guest
+firmware, part of the initial guest boot sequence, which, depending on the
+platform, may need to provide secrets to the guest or be part of the
+[measured](#measurement) payload during [attestation](#attestation).
+
+## G
+
+### Galois/Counter Mode
+
+TODO: Add explanation of relevance for CC
+
+### Graphics Output Protocol
+
+TODO: Add explanation of relevance for CC
+
+### Guest Owner Proxy
+
+Another term for [Key broker service](#key-broker-service).
+
+## H
+
+### Homomorphic Encryption
+
+TODO: Add explanation of relevance for CC
+
+### Host Key Document
+
+IBM-specific host certificate.
+
+### Hardware Security Module
+
+A physical device that safeguards and/or manages cryptographic keys, and
+provides cryptographic processing, typically to protect the keys against
+tampering or to enforce specific cryptographic protocols.
+
+### HW-TEE
+
+Hardware-based [trusted execution environment](#trusted-execution-environment).
+
+## I
+
+### Infrastructure as a Service.
+
+TODO: Add explanation of relevance for CC
+
+### Image specification
+
+In the context of confidential containers, this usually refers to the
+[OCI Image Format specification](https://github.com/opencontainers/image-spec/blob/main/spec.md).
+
+### Intel Security Libraries for the Datactenr
+
+[Intel Security Libraries for Data Center](https://github.com/intel-secl), also
+known as SECL-DC or ISECL, is an open-source remote attestation implementation.
+
+### Independent Software Vendor
+
+TODO: Add explanation of relevance for CC
+
+
+## J
+
+## K
+
+### Kata Containers
+
+An implementation of a container runtime that uses virtualization to provide
+additional isolation. There is a significant overlap both in terms of code and
+community between Kata Containers and Confidential Containers.
+
+- [Kata Containers web site](https://katacontainers.io)
+- [Kata Containers code on GitHub](https://github.com/kata-containers)
+- [Kata Containers glossary](https://github.com/kata-containers/kata-containers/wiki/Glossary)
+
+### Key Broker Client
+
+A Key Broker Client (KBC) is a module of the
+[Attestation Agent](#attestation-agent)
+and a client of a [Key Broker Service](#key-broker-service) (KBS).
+ A KBC carries out whatever operations
+are required from a guest to facilitate a measurement and receives
+secrets from a trusted [KBS](#kbs). An _online_ KBC creates a
+persistent secure connection with a KBS that can be used to receive
+secrets for the duration of the guest. An _offline_ KBC does not have
+a persistent secure connection and instead relies on secret material
+injected at startup or provided via a secure boot image.
+
+### Key Broker Service
+
+A Key Broker Service (KBS) is a trusted service that verifies guest measurements
+and conditionally provides secrets to a [Key Broker Client](#key-broker-client).
+Note that this can also be called "Key Broker Server" or [Guest Owner
+Proxy](#guest-owner-proxy).
+
+### Key Encryption Key
+
+### Key Management Interoperability Protocol
+
+The [Key Management Interoperability Protocol](https://en.wikipedia.org/wiki/Key_Management_Interoperability_Protocol)
+is an extensible communication protocol to exchange cryptographic keys with a
+[key management server](#key-management-server).
+
+### Key Management Service
+
+A [key management](https://en.wikipedia.org/wiki/Key_management) service
+facilitates the storage, management and exchange of cryptographic keys.
+
+
+### Key Provider Protocol
+
+The [Key Provider Protocol](https://github.com/containers/ocicrypt/blob/main/docs/keyprovider.md)
+
+
+
+## L
+
+### Layer Encryption Key
+
+In the encrypted [image specification](#image-specification), the Layer
+Encryption Key is an encryption key specific to each individual layer in the
+image.
+
+
+### Linux Unified Key Setup
+
+[Linux Unified Key Setup](https://en.wikipedia.org/wiki/Linux_Unified_Key_Setup) (LUKS)
+is the Linux disk encryption specification used by `dm-crypt` and `cryptsetup`.
+Confidential containers will use LUKS for in-guest storage, in order to ensure
+that data at rest remains inaccessible to the host.
+
+## M
+
+### Man-in-the-middle
+
+A kind of attack where a "bad actor" (malicious entity) attempts to listen to
+and possibly modify a secure communication between two parties.
+
+## N
+
+## O
+
+### Original Equipment Manufacturer
+
+TODO: Add explanation of relevance for CC
+
+### Open Policy Agent
+
+The [Open Policy Agent](https://www.openpolicyagent.org) is a policy-based
+control for cloud native environments.
+
+### Open VM firwmare
+
+[Open VM Firmware](https://wiki.ubuntu.com/UEFI/OVMF) is a specific
+[UEFI](#uefi) firmware used by hypervisors.
+
+## P
+
+### Platform Configuration Register
+
+### Platform Diffie-Hellman Key.
+
+### Public Key Cryptographic Standard
+
+### Public Key Infrastructure.
+
+### Private Layer Block Cipher Options
+
+A JSON object defined in the [encrypted image format](https://github.com/opencontainers/image-spec/pull/775/files)
+that is used to convey private about layer encryption.
+
+### Public Layer Block Cipher Options
+
+A JSON object defined in the [encrypted image format](https://github.com/opencontainers/image-spec/pull/775/files)
+that is used to store public metadata about layer encryption.
+
+### Platform Security Processor.
+
+## Q
+
+## R
+
+### Remote attestation procedures
+
+[Remote Attestation Procedures](https://datatracker.ietf.org/doc/html/draft-ietf-rats-architecture-12.txt) (RATS)
+
+
+## S
+
+### Secure Encrypted Virtualization
+
+[AMD's Secure Encrypted Virtualization](https://developer.amd.com/sev) (SEV)
+provides memory encryption, using one key per virtual machine to isolate guests
+and the hypervisor from one another.
+
+Two variants relevant to confidential variants are:
+
+- **SEV-ES** [AMD's Secure Encrypted Virtualization-Encrypted State](https://www.amd.com/system/files/TechDocs/Protecting%20VM%20Register%20State%20with%20SEV-ES.pdf)
+Adds CPU state integrity protection to SEV by encrypting all CPU register
+contents in the hypervisor-accesible state.
+
+- **SEV-SNP** [AMD's Secure Encrypted Virtualization Secure Nested Paging](https://www.amd.com/system/files/TechDocs/SEV-SNP-strengthening-vm-isolation-with-integrity-protection-and-more.pdf).
+SEV-SNP extends SEV-ES to provide integrity protection for memory pages,
+interrupts and more.
+Unlike SEV-ES, SEV-SNP provides an attestation report to the guest at runtime.
+
+### Software Guard Extensions
+
+[Intel Software Guard Extensions](https://www.intel.com/content/www/us/en/developer/tools/software-guard-extensions/overview.html) (SGX),
+see also [SGX in the Kata Containers Glossary](https://github.com/kata-containers/kata-containers/wiki/Glossary#sgx).
+
+### Secure Hash Algorithm
+
+A secure hash algorithm (SHA) is a family of cryptographically-secure hash functions.
+
+### Secure Memory Encryption
+
+TODO: Add explanation of relevance for CC
+
+## T
+
+### Trusted Boot
+
+### TDX Virtual Firmware
+
+### Trusted Computing Base.
+
+### Trust Domain
+
+### Transparent Data Encryption
+
+[Transparent Data Encryption](https://en.wikipedia.org/wiki/Transparent_data_encryption)
+TODO: Add explanation of relevance for CC
+
+### Trust Domain Extensions
+
+[Trust Domain Extensions](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-trust-domain-extensions.html) (TDX) is
+one of Intel's core technology for [confidential computing](#confidential-computing). See
+[TDX in the Kata Containers Glossary](https://github.com/kata-containers/kata-containers/wiki/Glossary#tdx).
+
+### Trusted Execution Environment
+
+A [Trusted Execution Environment](https://en.wikipedia.org/wiki/Trusted_execution_environment) (TEE)
+such as can be setup using a [TPM](#trusted-platform-module), [SGX](#sgx), [TDX](#tdx) or [SEV](#sev).
+
+### Transport Layer Security
+
+TODO: Add explanation of relevance for CC
+
+### Trusted Platform Module
+
+A [trusted platform module](https://en.wikipedia.org/wiki/Trusted_Platform_Module) (TPM)
+is a dedicated secure cryptoprocessor or microcontroller used to store secrets
+such as cryptographic keys.
+
+### Trusted Execution Technology
+
+Intel's [Trusted Execution Technology](https://en.wikipedia.org/wiki/Trusted_Execution_Technology) (TXT)
+is a set of hardware extensions to Intel processors and chipsets that allow the authenticity of a
+system to be attested.
+
+## U
+
+### Unified Extensible Firmware Interface
+
+[Unified Extensible Firmware Interface](https://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface)
+(UEFI) is a standardized version of EFI.
+
+### Universally Unique Identifier
+
+TODO: Add explanation of relevance for CC
+
+## V
+
+### Virtual Private Cloud
+
+TODO: Add explanation of relevance for CC
+
+## W
+
+## X
+
+## Y
+
+## Z
+
+### `Zstandard`
+
+A [compression algorithm](https://en.wikipedia.org/wiki/Zstandard).
+
+TODO: Add explanation of relevance for CC
+
+### `zstd`
+
+See [`Zstandard`](#zstandard).
+
+---
+
+[0-9](#0-9) |
+[A](#a) | [B](#b) | [C](#c) | [D](#d) | [E](#e) | [F](#f) | [G](#g) |
+[H](#h) | [I](#i) | [J](#j) | [K](#k) | [L](#l) | [M](#m) | [N](#n) |
+[O](#o) | [P](#p) | [Q](#q) | [R](#r) | [S](#s) | [T](#t) | [U](#u) |
+[V](#v) | [W](#w) | [X](#x) | [Y](#y) | [Z](#z)
+
+---
