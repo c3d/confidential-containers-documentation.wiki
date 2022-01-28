@@ -150,7 +150,10 @@ Linux disk encryption specification used by `dm-crypt` and `cryptsetup`.
 ## M
 
 ### MIM
-###  **MITM
+
+See [MITM](#mitm)
+
+###  MITM
 [Man in the middle](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) or,
 more infrequently, [Meet in the middle](https://en.wikipedia.org/wiki/Meet-in-the-middle_attack),
 two forms of attack.
